@@ -115,6 +115,10 @@ FastAPI provides automatic interactive API documentation:
 ├── requirements.txt                 # Python dependencies
 ```
 
+## Debug
+```
+docker logs -f fastapi_app
+```
 ## License
 This project is licensed under the MIT License.
 

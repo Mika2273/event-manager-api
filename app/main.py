@@ -1,6 +1,6 @@
 # app/main.py
 from fastapi import FastAPI
-from routers import user_router, notification_router
+from routers import user_router, notification_router, event_router
 from database import engine, Base
 from asyncio import run
 
@@ -19,7 +19,7 @@ async def startup_event():
 # Include the routers
 app.include_router(user_router.router)
 app.include_router(notification_router.router)
-
+app.include_router(event_router.router)
 
 @app.get("/")
 def home():
