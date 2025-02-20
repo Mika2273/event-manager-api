@@ -24,7 +24,7 @@ class Notification(Base):
     __tablename__ = "notifications"
 
     id = Column(Integer, primary_key=True, index=True)
-    offset = Column(Integer, nullable=False)
+    offset = Column(Integer, unique=True, nullable=False)
 
     events = relationship("Event", secondary="event_notifications", back_populates="notifications")
 

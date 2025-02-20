@@ -1,11 +1,10 @@
-from sqlalchemy.orm import Session
 from models import User
 from schemas import UserCreate
-from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 from sqlalchemy.orm import Session
-import models, database
+import models
 from passlib.context import CryptContext
+from fastapi import HTTPException
 
 class UserRepository:
     
