@@ -1,0 +1,32 @@
+services:
+  db:
+    image: postgres:16
+    container_name: postgres_db
+    restart: always
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: event_manager
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  api:
+    build: .
+    container_name: fastapi_app
+    depends_on:
+      - db
+    working_dir: /code/app
+    command: uvicorn main:app --host 0.0.0.0 --reload  
+    environment:
+      DATABASE_URL: "postgresql+asyncpg://user:password@db:5432/event_manager"
+      SECRET_KEY: "mysecretkey123"
+      DEBUG: "True"
+    volumes:
+      - ./app:/code/app
+    ports:
+      - "8000:8000"  
+    restart: on-failure
+volumes:
+  postgres_data:
