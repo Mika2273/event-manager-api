@@ -2,7 +2,6 @@ from models import User
 from schemas import UserCreate
 from sqlalchemy import select
 from sqlalchemy.orm import Session
-import models
 from passlib.context import CryptContext
 from fastapi import HTTPException
 
@@ -12,7 +11,7 @@ class UserRepository:
     def create_user(db: Session, user_data: UserCreate):
         pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
         hashed_password = pwd_context.hash(user_data.password)
-        new_user = models.User(name=user_data.name, password=hashed_password)
+        new_user = User(name=user_data.name, password=hashed_password)
         db.add(new_user)
         try:
             db.commit()
@@ -25,18 +24,18 @@ class UserRepository:
 
     @staticmethod
     def get_user(db: Session, user_id: int):
-        result = db.execute(select(models.User).where(models.User.id == user_id))
+        result = db.execute(select(User).where(User.id == user_id))
         return result.scalars().first()
     
     @staticmethod
     def get_users(db: Session):
-        result = db.execute(select(models.User))
+        result = db.execute(select(User))
         users = result.scalars().all()
         return users
     
     @staticmethod
     def delete_user(db: Session, user_id: int):        
-        result = db.execute(select(models.User).where(models.User.id == user_id))
+        result = db.execute(select(User).where(User.id == user_id))
         user = result.scalars().first()
         
         if not user:

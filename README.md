@@ -118,6 +118,8 @@ FastAPI provides automatic interactive API documentation:
 ## Debug
 ```
 docker logs -f fastapi_app
+docker logs -f postgres_db
+docker exec -it fastapi_app bash
 docker exec -it postgres_db bash
 psql -h db -U user -d event_manager
 ```
@@ -131,9 +133,16 @@ flyctl postgres create
 flyctl postgres connect
 flyctl secrets list
 
-fly status -a event-manager-pinky-pig-302
-fly logs -a event-manager-pinky-pig-302
-fly ssh console -a event-manager-pinky-pig-302
+fly status -a event-manager-dark-dust-4432
+fly logs -a event-manager-dark-dust-4432
+fly ssh console -a event-manager-dark-dust-4432
+fly postgres attach quiet-hill-6347 --app event-manager-dark-dust-4432
+flyctl secrets set DATABASE_URL=
+flyctl postgres connect -a quiet-hill-6347
+
+postgres=# \l
+postgres=# \c postgres
+postgres=# \d users
 ```
 
 ## License

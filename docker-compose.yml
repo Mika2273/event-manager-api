@@ -17,14 +17,15 @@ services:
     container_name: fastapi_app
     depends_on:
       - db
-    working_dir: /code/app
-    command: uvicorn main:app --host 0.0.0.0 --reload  
+    working_dir: /app
+    
+    command: uvicorn main:app --port 8000 --host 0.0.0.0 --reload  
     environment:
       DATABASE_URL: "postgresql://user:password@db:5432/event_manager"
       SECRET_KEY: "mysecretkey123"
       DEBUG: "True"
     volumes:
-      - ./app:/code/app
+      - ./app:/app
     ports:
       - "8000:8000"  
     restart: on-failure

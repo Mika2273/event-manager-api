@@ -3,13 +3,13 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from schemas import NotificationCreate
-import models
+from models import Notification
 
 class NotificationRepository:
     
     @staticmethod
     def create_notification(db: Session, notification_data: NotificationCreate):
-        new_notification = models.Notification(offset=notification_data.offset)
+        new_notification = Notification(offset=notification_data.offset)
         db.add(new_notification)
         try:
             db.commit()
@@ -22,18 +22,18 @@ class NotificationRepository:
 
     @staticmethod
     def get_notification(db: Session, notification_id: int):
-        result = db.execute(select(models.Notification).where(models.Notification.id == notification_id))
+        result = db.execute(select(Notification).where(Notification.id == notification_id))
         return result.scalars().first()
     
     @staticmethod
     def get_notifications(db: Session):
-        result = db.execute(select(models.Notification))
+        result = db.execute(select(Notification))
         users = result.scalars().all()
         return users
     
     @staticmethod
     def delete_notification(db: Session, notification_id: int):        
-        result = db.execute(select(models.Notification).where(models.Notification.id == notification_id))
+        result = db.execute(select(Notification).where(Notification.id == notification_id))
         notification = result.scalars().first()
         
         if not notification:
