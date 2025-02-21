@@ -20,7 +20,7 @@ services:
     working_dir: /code/app
     command: uvicorn main:app --host 0.0.0.0 --reload  
     environment:
-      DATABASE_URL: "postgresql+asyncpg://user:password@db:5432/event_manager"
+      DATABASE_URL: "postgresql://user:password@db:5432/event_manager"
       SECRET_KEY: "mysecretkey123"
       DEBUG: "True"
     volumes:

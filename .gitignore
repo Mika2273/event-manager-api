@@ -1,0 +1,39 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environment
+venv/
+.env
+*.env
+
+# Alembic migrations cache
+alembic/versions/*.pyc
+alembic/versions/__pycache__/
+
+# Logs
+logs/
+*.log
+debug.log
+
+# Docker
+docker-compose.override.yml
+.dockerignore
+
+# Database files
+*.sqlite3
+*.db
+
+# IDE and editor files
+.vscode/
+.idea/
+*.iml
+
+# Python dependencies
+*.egg-info/
+dist/
+build/
+
+fly.toml

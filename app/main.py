@@ -2,19 +2,17 @@
 from fastapi import FastAPI
 from routers import user_router, notification_router, event_router
 from database import engine, Base
-from asyncio import run
 
 app = FastAPI()
 
 # Create the database tables
-async def init_db():
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
+def init_db():
+    with engine.begin() as conn:
+        Base.metadata.create_all
 
 @app.on_event("startup")
-async def startup_event():
-    await init_db()
-
+def startup_event():
+    init_db()
 
 # Include the routers
 app.include_router(user_router.router)

@@ -118,7 +118,24 @@ FastAPI provides automatic interactive API documentation:
 ## Debug
 ```
 docker logs -f fastapi_app
+docker exec -it postgres_db bash
+psql -h db -U user -d event_manager
 ```
+
+## Deploy
+[fly.io](https://fly.io/docs/postgres/managing/attach-detach/)
+```
+flyctl deploy
+flyctl logs
+flyctl postgres create
+flyctl postgres connect
+flyctl secrets list
+
+fly status -a event-manager-pinky-pig-302
+fly logs -a event-manager-pinky-pig-302
+fly ssh console -a event-manager-pinky-pig-302
+```
+
 ## License
 This project is licensed under the MIT License.
 

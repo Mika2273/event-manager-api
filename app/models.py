@@ -18,7 +18,7 @@ class Event(Base):
     time = Column(Time, nullable=False)
 
     users = relationship("User", secondary="event_users", back_populates="events")
-    notifications = relationship("Notification", secondary="event_notifications", back_populates="events")
+    notifications = relationship("Notification", secondary="event_notifications", back_populates="events", cascade="all, delete")
 
 class Notification(Base):
     __tablename__ = "notifications"
