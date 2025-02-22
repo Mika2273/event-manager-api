@@ -1,9 +1,11 @@
 # app/main.py
 from fastapi import FastAPI
-from routers import user_router, notification_router, event_router
+from routers import auth_router, user_router, notification_router, event_router
 from database import engine, Base
+from dotenv import load_dotenv
 
 app = FastAPI()
+load_dotenv()
 
 # Create the database tables
 def init_db():
@@ -15,6 +17,7 @@ def startup_event():
     init_db()
 
 # Include the routers
+app.include_router(auth_router.router)
 app.include_router(user_router.router)
 app.include_router(notification_router.router)
 app.include_router(event_router.router)

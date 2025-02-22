@@ -28,6 +28,11 @@ class UserRepository:
         return result.scalars().first()
     
     @staticmethod
+    def get_user_by_username(db: Session, user_name: str):
+        result = db.execute(select(User).where(User.name == user_name))
+        return result.scalars().first()
+    
+    @staticmethod
     def get_users(db: Session):
         result = db.execute(select(User))
         users = result.scalars().all()
