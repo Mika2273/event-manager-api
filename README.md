@@ -1,7 +1,20 @@
 # Event Manager API
 
 ## Overview
-Event Manager API is a FastAPI-based backend service for managing events, users, and notifications. It uses PostgreSQL as the database and SQLAlchemy for ORM. Notifications are sent via Firebase Cloud Messaging (FCM).
+**Event Manager API** is a backend service built with **FastAPI** for managing events, users, and notifications.
+- **Database**: Uses **PostgreSQL** for data storage, with **SQLAlchemy** as the ORM tool.
+  - **SQLAlchemy**: Provides a seamless interaction between the application and the database.
+  - Supports both SQL and object-oriented queries for better flexibility.
+- **Authentication**: Implements **JWT (JSON Web Token)** for secure authentication and authorization.
+  - Ensures stateless authentication across multiple API requests.
+  - Tokens are generated on successful login and used for validating user requests.
+- **Notifications**: Utilizes **Firebase Cloud Messaging (FCM)** for real-time notifications.
+  - Notifies users about important updates such as event status changes.
+  - Supports targeted notifications to specific user groups.
+- **Features**:
+  - **User Management**: Registration, login, and profile updates.
+  - **Event Management**: Event creation, modification, and deletion.
+  - **Real-time Notifications**: Alerts users based on event status or triggers.
 
 ## Setup Instructions
 
@@ -78,75 +91,65 @@ FastAPI provides automatic interactive API documentation:
 - `POST /events/` - Create an event
 - `GET /events/{event_id}` - Get event details
 - `GET /events/` - List all events
+- `DELETE /events/{event_id}` - Delete a event
 
 #### Notification Endpoints
 - `POST /notifications/` - Schedule a notification
 - `GET /notifications/{notification_id}` - Get notification details
+- `GET /notifications/` - List all notifications
+- `DELETE /notifications/{notification_id}` - Delete notification event
 
 ## Project Structure
 ```
 .
 ├── app/
-│   ├── alembic/                 # Database migrations
-│   │   ├── versions/            # Alembic migration versions
-│   │   ├── env.py                # Alembic environment setup
-│   │   ├── script.py.mako        # Alembic script template
-│   │   ├── README                # Alembic-related information
-│   ├── repositories/             # Database access layer
-│   │   ├── event_repository.py   # Event database operations
+│   ├── alembic/                   # Database migrations
+│   │   ├── versions/              # Alembic migration versions
+│   │   ├── env.py                 # Alembic environment setup
+│   │   ├── script.py.mako         # Alembic script template
+│   │   ├── README                 # Alembic-related information
+│   ├── repositories/              # Database access layer
+│   │   ├── event_repository.py    # Event database operations
 │   │   ├── notification_repository.py # Notification database operations
-│   │   ├── user_repository.py    # User database operations
-│   ├── routers/                  # API route definitions
-│   │   ├── event_router.py       # Event-related API routes
+│   │   ├── user_repository.py     # User database operations
+│   ├── routers/                   # API route definitions
+│   │   ├── auth_router.py         # Authentication-related API routes
+│   │   ├── event_router.py        # Event-related API routes
 │   │   ├── notification_router.py # Notification-related API routes
-│   │   ├── user_router.py        # User-related API routes
-│   ├── auth.py                    # Authentication logic
+│   │   ├── user_router.py         # User-related API routes
+│   ├── services/                  # Business logic and service layer 
+│   │   ├── auth_service.py        # Authentication logic
+│   ├── config.py                  # Application configuration and environment variables 
 │   ├── database.py                # Database connection setup
+│   ├── dependencies.py            # Dependency injection setup and reusable components
 │   ├── main.py                    # FastAPI application entry point
-│   ├── models.py                   # SQLAlchemy database models
-│   ├── schemas.py                  # Pydantic schemas for API requests/responses
-│
-├── .env                           # Environment variables
+│   ├── models.py                  # SQLAlchemy database models
+│   ├── schemas.py                 # Pydantic schemas for API requests/responses
+│   ├── .env                       # Environment variables
 ├── .gitignore                     # Git ignore file
-├── alembic.ini                     # Alembic configuration file
-├── docker-compose.yml              # Docker setup
-├── Dockerfile                      # Docker container setup
-├── README.md                       # Project documentation
-├── requirements.txt                 # Python dependencies
+├── docker-compose.yml             # Docker setup
+├── Dockerfile                     # Docker container setup
+├── README.md                      # Project documentation
+├── requirements.txt               # Python dependencies
 ```
 
 ## Debug
+### View Logs
 ```
 docker logs -f fastapi_app
 docker logs -f postgres_db
+```
+
+### Access Containers
+```
 docker exec -it fastapi_app bash
 docker exec -it postgres_db bash
+```
+
+### Database Access
+```
 psql -h db -U user -d event_manager
 ```
-
-## Deploy
-[fly.io](https://fly.io/docs/postgres/managing/attach-detach/)
-```
-flyctl deploy
-flyctl logs
-flyctl postgres create
-flyctl postgres connect
-flyctl secrets list
-
-fly status -a event-manager-dark-dust-4432
-fly logs -a event-manager-dark-dust-4432
-fly ssh console -a event-manager-dark-dust-4432
-fly postgres attach quiet-hill-6347 --app event-manager-dark-dust-4432
-flyctl secrets set DATABASE_URL=
-flyctl postgres connect -a quiet-hill-6347
-
-postgres=# \l
-postgres=# \c postgres
-postgres=# \d users
-```
-
-## License
-This project is licensed under the MIT License.
 
 ## Contributors
 - [Mika Ito](https://gitlab.com/Mika73)
