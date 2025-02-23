@@ -151,6 +151,30 @@ docker exec -it postgres_db bash
 psql -h db -U user -d event_manager
 ```
 
+## Testing
+
+The project includes comprehensive unit tests for all major components. Tests are written using `pytest` and leverage FastAPI's `TestClient`. Pytest and all test dependencies are pre-installed in the Docker container.
+
+### Running Tests
+1. Access the FastAPI container:
+```bash
+docker exec -it fastapi_app bash
+```
+
+2. Run all tests with coverage:
+```bash
+pytest ./tests 
+```
+
+### Test Structure
+```
+tests/
+├── conftest.py            # Test fixtures and configuration
+├── test_event.py          # Event-related tests
+├── test_notification.py   # Notification-related tests
+└── test_user.py           # User-related tests
+```
+
 ## Contributors
 - [Mika Ito](https://gitlab.com/Mika73)
 
