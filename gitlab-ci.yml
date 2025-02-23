@@ -1,0 +1,48 @@
+default:
+  image: python:3.10-slim
+
+stages:
+  - test
+  # - deploy
+
+variables:
+  DATABASE_URL: "sqlite:///:memory:"
+  SECRET_KEY: "test-secret-key"
+  # FLY_API_TOKEN: $FLY_API_TOKEN
+
+cache:
+  paths:
+    - .cache/pip
+    - venv/
+
+before_script:
+  - python -V
+  - pip install virtualenv
+  - virtualenv venv
+  - source venv/bin/activate
+  - pip install --upgrade pip
+  - pip install -r requirements.txt
+
+test:
+  stage: test
+  services:
+    - postgres:16
+  variables:
+    POSTGRES_DB: test_db
+    POSTGRES_USER: test_user
+    POSTGRES_PASSWORD: test_password
+  script:
+    - pip install pytest
+    - pytest ./tests/
+
+# deploy:
+#   stage: deploy
+#   only:
+#     - main
+#   before_script:
+#     - apt-get update -qq && apt-get install -y curl
+#     - curl -L https://fly.io/install.sh | sh
+#   script:
+#     - export PATH=$PATH:/root/.fly/bin
+#     - flyctl auth login --access-token $FLY_API_TOKEN
+#     - flyctl deploy
