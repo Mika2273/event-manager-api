@@ -10,7 +10,7 @@ class UserCreate(UserBase):
 
 class UserResponse(UserBase):
     id: int
-    class Config:
+    class ConfigDict:
         from_attributes = True
 class NotificationBase(BaseModel):
     offset: int  # specified in minutes
@@ -20,7 +20,7 @@ class NotificationCreate(NotificationBase):
 
 class NotificationResponse(NotificationBase):
     id: int
-    class Config:
+    class ConfigDict:
         from_attributes = True
 
 class EventBase(BaseModel):
@@ -36,7 +36,7 @@ class EventResponse(EventBase):
     id: int
     users: List[UserResponse] 
     notifications: List[NotificationResponse] 
-    class Config:
+    class ConfigDict:
         from_attributes = True
 class Token(BaseModel):
     access_token: str

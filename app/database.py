@@ -25,6 +25,6 @@ SessionLocal = sessionmaker(
 Base = declarative_base()
 
 # DB session to be used as dependency
-async def get_db():
+def get_db():
     with SessionLocal() as session:
         yield session

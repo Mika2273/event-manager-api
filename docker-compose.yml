@@ -24,8 +24,10 @@ services:
       DATABASE_URL: "postgresql://user:password@db:5432/event_manager"
       SECRET_KEY: "mysecretkey123"
       DEBUG: "True"
+      PYTHONPATH: /app
     volumes:
       - ./app:/app
+      - ./tests:/app/tests
     ports:
       - "8000:8000"  
     restart: on-failure

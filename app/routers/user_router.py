@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from typing import List
 from passlib.context import CryptContext
@@ -10,7 +10,7 @@ from dependencies import get_current_user
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 router = APIRouter(prefix="/users", tags=["users"], include_in_schema=True)
 
-@router.post("/", response_model=UserResponse)
+@router.post("/", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
 def create_user(user_data: UserCreate, dict = Depends(get_current_user), db: Session = Depends(get_db)):
     return UserRepository.create_user(db, user_data)
 
