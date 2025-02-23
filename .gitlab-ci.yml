@@ -33,6 +33,7 @@ test:
     POSTGRES_PASSWORD: test_password
   script:
     - pip install pytest
+    - export PYTHONPATH=$PYTHONPATH:$(pwd)/app 
     - pytest ./tests/
 
 # deploy:
